@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/js/main.js"
+      }
+    },
+    "condition": {
+      "regexFilter": "^https://yakyu-slot\\.pages\\.dev/js/main\\.js(?:\\?.*)?$",
+      "resourceTypes": [
+        "script"
+      ]
+    }
+  }
+]

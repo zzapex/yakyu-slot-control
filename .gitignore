@@ -1,0 +1,13 @@
+_metadata/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.log
+node_modules/
+*.zip
+.DS_Store
+Thumbs.db
