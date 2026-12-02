@@ -1,0 +1,11 @@
+{
+  "name": "野球人生 Control Room",
+  "short_name": "野球人生",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#02050c",
+  "theme_color": "#05081c",
+  "icons": [{"src":"assets/appicon.png","sizes":"any","type":"image/png","purpose":"any"}]
+}

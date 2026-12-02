@@ -1,0 +1,14 @@
+/* Mobile web edition. Keep the original game layout and reserve safe areas. */
+html{-webkit-text-size-adjust:100%;touch-action:manipulation}
+input,select,textarea{font-size:16px}
+@media(max-width:600px){
+  .stage{height:100dvh;min-height:100svh}
+  .phone{height:100dvh;width:100vw;padding-top:env(safe-area-inset-top)}
+  .tt-top{padding-top:max(12px,env(safe-area-inset-top))}
+  .tt-foot{padding-bottom:env(safe-area-inset-bottom)}
+  .tt-sub{font-size:max(12px,3.1cqw);color:#a6e5cf}
+  button,a,input,select{touch-action:manipulation}
+}
+@media(prefers-reduced-motion:reduce){
+  .rays{animation:none!important}
+}
