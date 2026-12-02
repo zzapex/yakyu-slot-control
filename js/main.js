@@ -1,4 +1,4 @@
-import "./panel.js";
+import "./panel.js?v=1.1.2";
 import { control as C } from "./control.js";
 import { Sound } from "./audio.js";
 import { createFx, RAINBOW, GOLDS } from "./fx.js";
@@ -158,17 +158,22 @@ function party(tier) {   // 画面全体のお祝い(5=金 / 6=虹)
   else { flash("gold"); fx.rain(GOLDS, 90); fx.burst(c.x, c.y, { n: 80, colors: GOLDS, speed: 600, life: 1.1 }); glow("fx-gold", 3000); shake(); }
 }
 
+function setReelStrip(win, html) {
+  // A fresh strip cannot retain a paused CSS/WAAPI animation or compositor state.
+  const strip = document.createElement("div");
+  strip.className = "strip";
+  strip.innerHTML = html;
+  win.querySelector(".strip").replaceWith(strip);
+}
 function startSpin(i) {
   const win = reelEl(i).querySelector(".win"), six = Array.from({ length: 6 }, randCell).join("");
-  win.classList.remove("land", "slow", "reach"); delete win.dataset.t;
-  win.querySelector(".strip").style.removeProperty("animation-play-state");
-  win.querySelector(".strip").innerHTML = six + six; win.classList.add("spinning");
+  win.classList.remove("spinning", "land", "slow", "reach", "dying"); delete win.dataset.t;
+  setReelStrip(win, six + six); win.classList.add("spinning");
 }
 function stopReel(i, tier, gain, quiet) {
   const el = reelEl(i), win = el.querySelector(".win");
   win.classList.remove("spinning", "slow", "reach");
-  win.querySelector(".strip").style.removeProperty("animation-play-state");
-  win.querySelector(".strip").innerHTML = randCell() + cellHTML(tier, gain, true) + randCell();
+  setReelStrip(win, randCell() + cellHTML(tier, gain, true) + randCell());
   win.dataset.t = tier; retrigger(win, "land");
   L.vals[i] = Math.min(100, L.vals[i] + gain);
   const up = paintPlate(i, gain > 0);
@@ -192,7 +197,7 @@ async function reviveSeq(i, tier, gain) {
   crt.classList.remove("on"); win.classList.remove("dying");
   const f = $("ovFlash"); f.className = "ov-flash long rainbow"; retrigger(f, "go");
   Sound.boom(tier); shake("xl"); edge(tier); glow("fx-rainbow", 4200);
-  win.querySelector(".strip").innerHTML = randCell() + cellHTML(tier, gain, true) + randCell();
+  setReelStrip(win, randCell() + cellHTML(tier, gain, true) + randCell());
   win.dataset.t = tier; retrigger(win, "land");
   L.vals[i] = Math.min(100, L.vals[i] + gain); const up = paintPlate(i, true); if (up) setTimeout(() => Sound.gradeUp(i), 300);
   const c = at(win), cols = RAINBOW;
@@ -227,7 +232,7 @@ async function spinYear() {
 
   if (o.freeze) {
     await sleep(650); Sound.cut(); $("ovBlack").classList.add("on");
-    document.querySelectorAll(".win.spinning .strip").forEach(s => { s.style.animationPlayState = "paused"; });
+    // The blackout hides the reels; keep them running instead of leaving a pause override.
     await sleep(1700);
     $("ovBlack").classList.remove("on"); flash("rainbow"); Sound.boom(6); word(msg("覚醒"), msg("全能力 +15"), 6, true); shake("xl"); glow("fx-rainbow", 4200); fx.rain(RAINBOW, 160);
     for (let i = 0; i < n; i++) stopReel(i, 6, o.gains[i], true);
