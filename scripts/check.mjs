@@ -3,6 +3,7 @@ import {readFileSync,readdirSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import path from 'node:path';
+import './check-reel-motion.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 function checkSyntax(dir){for(const entry of readdirSync(dir,{withFileTypes:true})){const name=path.join(dir,entry.name);if(entry.isDirectory())checkSyntax(name);else if(name.endsWith('.js')){const check=spawnSync(process.execPath,['--check',name],{encoding:'utf8'});assert.equal(check.status,0,check.stderr);}}}
 checkSyntax(path.join(root,'js'));

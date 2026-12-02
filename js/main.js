@@ -161,11 +161,13 @@ function party(tier) {   // 画面全体のお祝い(5=金 / 6=虹)
 function startSpin(i) {
   const win = reelEl(i).querySelector(".win"), six = Array.from({ length: 6 }, randCell).join("");
   win.classList.remove("land", "slow", "reach"); delete win.dataset.t;
+  win.querySelector(".strip").style.removeProperty("animation-play-state");
   win.querySelector(".strip").innerHTML = six + six; win.classList.add("spinning");
 }
 function stopReel(i, tier, gain, quiet) {
   const el = reelEl(i), win = el.querySelector(".win");
   win.classList.remove("spinning", "slow", "reach");
+  win.querySelector(".strip").style.removeProperty("animation-play-state");
   win.querySelector(".strip").innerHTML = randCell() + cellHTML(tier, gain, true) + randCell();
   win.dataset.t = tier; retrigger(win, "land");
   L.vals[i] = Math.min(100, L.vals[i] + gain);
