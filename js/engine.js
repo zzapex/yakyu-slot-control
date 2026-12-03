@@ -1,4 +1,4 @@
-import { control as C } from "./control.js?v=1.3.0";
+import { control as C } from "./control.js?v=1.4.0";
 // 野球人生スロット: 画面を持たない計算部分(2026-11-28)
 // 乱数はすべて L.rng() を使う。DOM は使わない(Node でも動く)。
 // 小1〜高3は app.js の計算をそのまま移したもの。係数の調整結果は tables.js(calibrate.mjs が書き出す)。
@@ -469,6 +469,17 @@ function goCorp(L, from) {
 }
 export function nextStep(L) {
   const R = COEF.role[L.role];
+  // The longest existing route takes priority over an early draft.
+  if (C.option("maxRoute", 0) === 1 && yearsInStage(L) === 0) {
+    if (L.stage === "school") {
+      L.stage = "college"; L.reach = "college"; L.stageYear = 0; L.kind = "rookie";
+      return { type: "college" };
+    }
+    if (L.stage === "college") {
+      L.stage = "corp"; L.reach = "corp"; L.corpKind = "独立リーグ"; L.corpYears = 3; L.corpFrom = "大学"; L.stageYear = 0; L.kind = "rookie";
+      return { type: "corp", kind: "独立リーグ", years: 3 };
+    }
+  }
   const forcePro = C.option("forcePro", null);
   if (["shihai", "ikusei"].includes(forcePro) && ["school", "college", "corp"].includes(L.stage) && yearsInStage(L) === 0) {
     const from = L.stage === "school" ? "高校" : L.stage === "college" ? "大学" : L.corpKind;

@@ -1,10 +1,10 @@
-import "./panel.js?v=1.3.0";
-import { control as C } from "./control.js?v=1.3.0";
-import { Sound } from "./audio.js?v=1.3.0";
+import "./panel.js?v=1.4.0";
+import { control as C } from "./control.js?v=1.4.0";
+import { Sound } from "./audio.js?v=1.4.0";
 import { createFx, RAINBOW, GOLDS } from "./fx.js";
-import * as E from "./engine.js?v=1.3.0";
-import { renderCardPNG } from "./share.js?v=1.3.0";
-import { radarScale } from "./ability-display.js?v=1.3.0";
+import * as E from "./engine.js?v=1.4.0";
+import { renderCardPNG } from "./share.js?v=1.4.0";
+import { radarScale } from "./ability-display.js?v=1.4.0";
 import { storeLink, WAITLIST_URL, WAITLIST_INTL, IS_LOCAL, QUOTE_URL } from "./config.js";
 import { LANG, IS_JA, PACK, t as msg, tr, trShort, visualLen, setLang, LANGS, LANG_NAMES, HTML_LANG } from "./i18n.js";
 

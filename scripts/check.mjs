@@ -19,7 +19,7 @@ const memory=new Map();globalThis.localStorage={getItem:k=>memory.get(k)||null,s
 let latestGain=null;const gains=[];let mutedClass=null;
 class AC {constructor(){this.currentTime=0;this.state='running';this.destination={};}createGain(){const g={gain:{value:0,setTargetAtTime(v){latestGain=v;}},connect(){}};gains.push(g);return g;}createDynamicsCompressor(){return {threshold:{},ratio:{},attack:{},release:{},connect(){}};}}
 globalThis.window={AudioContext:AC};globalThis.document={addEventListener(){},getElementById:()=>({classList:{toggle:(k,v)=>mutedClass=v}})};globalThis.location={hostname:'yakyu-slot.pages.dev',search:''};globalThis.fetch=async()=>({json:async()=>({})});
-const {control:C}=await import('../js/control.js?v=1.3.0');
+const {control:C}=await import('../js/control.js?v=1.4.0');
 const {Sound}=await import('../js/audio.js');
 assert.equal(Sound.muted,true);assert.equal(gains[0].gain.value,0);
 C.setVolume(.25);assert.equal(Sound.muted,false);assert.equal(latestGain,.225);assert.equal(mutedClass,false);
@@ -63,7 +63,23 @@ for(const role of ['fielder','pitcher']){
  C.save({initial:Array(6).fill(150)});life=E.newLife({role,rng:50});assert(life.vals.every(v=>v===100));E.applyGains(life,{gains:Array(life.n).fill(200)});assert(life.vals.every(v=>v===100));
 }
 assert.equal(E.kmh(100),165);assert.equal(E.kmh(150),200);assert.equal(E.kmh(200),235);
-const {radarScale}=await import('../js/ability-display.js?v=1.3.0');
+const {radarScale}=await import('../js/ability-display.js?v=1.4.0');
 assert.equal(radarScale(0),0);assert.equal(radarScale(85),1);assert.equal(radarScale(100),1);assert.equal(radarScale(150),1.5);assert.equal(radarScale(200),2);
 C.save({});
 console.log('PASS: uncapped initial/growth/freeze/UI/pro stats, normal cap restored, >165km/h, radar beyond outer ring');
+for(const role of ['fielder','pitcher']){
+ for(const strength of [0,100]){
+  for(const forcePro of [undefined,'shihai','ikusei']){
+   C.save({maxRoute:1,initial:Array(6).fill(strength),gain:0,freezeP:0,rushIn:0,...(forcePro?{forcePro}:{})});
+   const years=[],steps=[];
+   const result=E.simulate(role,500,{onYear:life=>years.push(life.stage),onStep:(life,step)=>steps.push(step.type)});
+   assert.equal(years.length,19);assert.equal(years.filter(s=>s==='school').length,12);assert.equal(years.filter(s=>s==='college').length,4);assert.equal(years.filter(s=>s==='corp').length,3);
+   assert.deepEqual(steps.slice(0,2),['college','corp']);assert.equal(result.L.corpKind,'独立リーグ');assert.equal(result.L.corpYears,3);assert(result.L.snap.college);assert(result.L.snap.corp);
+   if(forcePro){assert.equal(steps[2],'draft');assert.equal(result.L.draft.from,'独立リーグ');assert.equal(result.L.draft.age,26);assert.equal(result.L.draft.ikusei,forcePro==='ikusei');assert(result.L.pro);}
+   else if(strength===0){assert.equal(steps[2],'retire');assert.equal(result.L.pro,null);}
+  }
+ }
+ C.save({forcePro:'shihai',gain:0});const normalYears=[];const normal=E.simulate(role,501,{onYear:life=>normalYears.push(life.stage)});assert.equal(normalYears.length,12);assert.equal(normal.L.draft.from,'高校');
+}
+C.save({});
+console.log('PASS: longest route exactly 19 spins at low/high stats, delayed shihai/ikusei draft, default route preserved');
