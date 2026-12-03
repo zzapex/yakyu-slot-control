@@ -469,6 +469,13 @@ function goCorp(L, from) {
 }
 export function nextStep(L) {
   const R = COEF.role[L.role];
+  const forcePro = C.option("forcePro", null);
+  if (["shihai", "ikusei"].includes(forcePro) && ["school", "college", "corp"].includes(L.stage) && yearsInStage(L) === 0) {
+    const from = L.stage === "school" ? "高校" : L.stage === "college" ? "大学" : L.corpKind;
+    const age = L.stage === "school" ? 19 : L.stage === "college" ? 23 : (L.corpFrom === "大学" ? 23 : 19) + L.corpYears;
+    const sd = L.stage === "school" ? R.hs.sd : L.stage === "college" ? R.col.sd : R.corp.sd;
+    return makeDraft(L, from, forcePro === "ikusei", 0, sd, age);
+  }
   if (L.stage === "school") {
     const s = scoutScore(L, "hs"), H = R.hs, z = (s - H.mu) / H.sd;
     L.scout.hs = s;

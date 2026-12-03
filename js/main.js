@@ -1,8 +1,8 @@
-import "./panel.js?v=1.1.2";
+import "./panel.js?v=1.2.0";
 import { control as C } from "./control.js";
 import { Sound } from "./audio.js";
 import { createFx, RAINBOW, GOLDS } from "./fx.js";
-import * as E from "./engine.js";
+import * as E from "./engine.js?v=1.2.0";
 import { renderCardPNG } from "./share.js";
 import { storeLink, WAITLIST_URL, WAITLIST_INTL, IS_LOCAL, QUOTE_URL } from "./config.js";
 import { LANG, IS_JA, PACK, t as msg, tr, trShort, visualLen, setLang, LANGS, LANG_NAMES, HTML_LANG } from "./i18n.js";

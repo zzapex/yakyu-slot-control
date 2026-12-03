@@ -29,3 +29,23 @@ C.save({volume:.5});assert.equal(latestGain,.45);C.setVolume(0);assert.equal(lat
 C.setVolume(2);assert.equal(C.config.volume,1);C.setVolume(-1);assert.equal(C.config.volume,0);
 const E=await import('../js/engine.js');C.save({talent:6,rushIn:1,rushKeep:1,rushMax:100});const L=E.newLife({rng:1});assert.equal(L.talent,5);for(let i=0;i<12;i++){const o=E.rollYear(L);E.applyGains(L,o);E.endYear(L,o);assert.equal(L.rush,i+1);}
 console.log('PASS: real audio master gain 0/25/50/100%, mute/restore, saved volume, extension engine RUSH 12 years');
+for(const role of ['fielder','pitcher']){
+ for(const mode of ['shihai','ikusei']){
+  C.save({forcePro:mode});
+  for(const stage of ['school','college','corp']){
+   const life=E.newLife({role,rng:42});life.vals.fill(0);life.stage=stage;life.kind='stand';
+   if(stage==='school')life.year=12;
+   if(stage==='college')life.stageYear=4;
+   if(stage==='corp'){life.stageYear=3;life.corpYears=3;life.corpKind='独立リーグ';life.corpFrom='大学';}
+   const values=life.vals.slice(),step=E.nextStep(life);
+   assert.equal(step.type,'draft');assert.equal(life.stage,'pro');assert.equal(life.draft.ikusei,mode==='ikusei');assert.deepEqual(life.vals,values);
+   assert.equal(life.draft.age,stage==='school'?19:stage==='college'?23:26);
+   assert(E.proCareer(life).years>0);
+  }
+  C.save({forcePro:mode,initial:Array(6).fill(0),gain:0,freezeP:0,rushIn:0});
+  const result=E.simulate(role,100);assert(result.L.pro);assert.equal(result.L.draft.ikusei,mode==='ikusei');assert.equal(result.L.draft.from,'高校');
+ }
+ C.save({});const normal=E.newLife({role,rng:42});normal.vals.fill(0);normal.year=12;assert.notEqual(E.nextStep(normal).type,'draft');
+}
+C.save({});
+console.log('PASS: zero-stat guaranteed draft, shihai/ikusei, all career stages, full life and normal-mode reset');

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "野球人生 Control Room",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "description": "野球人生スロットの素質・成長期・抽選と音量を自分のブラウザで調整。",
   "permissions": [
     "declarativeNetRequestWithHostAccess"
