@@ -1,4 +1,4 @@
-import { control as C } from "./control.js";
+import { control as C } from "./control.js?v=1.3.0";
 // 野球人生スロット: 画面を持たない計算部分(2026-11-28)
 // 乱数はすべて L.rng() を使う。DOM は使わない(Node でも動く)。
 // 小1〜高3は app.js の計算をそのまま移したもの。係数の調整結果は tables.js(calibrate.mjs が書き出す)。
@@ -13,7 +13,7 @@ export const YEARS = ["小学1年", "小学2年", "小学3年", "小学4年", "�
 export const GRADES = [[90, "S", "#ff5ec8"], [80, "A", "#d94ae0"], [70, "B", "#e8402e"], [60, "C", "#f08018"], [50, "D", "#e0b400"], [40, "E", "#3fae4a"], [20, "F", "#42a8e8"], [0, "G", "#9aa8bd"]];
 export function gradeOf(v) { return GRADES.find(g => v >= g[0]); }
 const VEL = [[0, 45], [10, 70], [20, 90], [30, 108], [40, 122], [50, 133], [60, 141], [70, 148], [80, 153], [90, 158], [100, 165]];
-export function kmh(v) { for (let i = 1; i < VEL.length; i++) if (v <= VEL[i][0]) { const [a, x] = VEL[i - 1], [b, y] = VEL[i]; return Math.round(x + (y - x) * (v - a) / (b - a)); } return 165; }
+export function kmh(v) { for (let i = 1; i < VEL.length; i++) if (v <= VEL[i][0]) { const [a, x] = VEL[i - 1], [b, y] = VEL[i]; return Math.round(x + (y - x) * (v - a) / (b - a)); } return Math.round(165 + (v - 100) * 0.7); }
 export const COHORT = 41000;
 export const TYPES = ["早熟", "普通", "晩成"];
 export const POS = ["捕手", "一塁手", "二塁手", "三塁手", "遊撃手", "左翼手", "中堅手", "右翼手"];
@@ -285,7 +285,7 @@ export function rollYear(L, force) {
   let revive = -1;
   if (f === "revive") { revive = rnd(L, 0, L.n - 1); tiers[revive] = 6; }
   else if (!freeze && L.rng() < C.option("reviveP",0.33)) revive = tiers.indexOf(6);
-  const gains = tiers.map((t, i) => Math.max(0, Math.min(100 - L.vals[i], freeze ? 15 : rnd(L, LO[t], HI[t]))));
+  const gains = tiers.map((t, i) => Math.max(0, Math.min(C.abilityMax() - L.vals[i], freeze ? 15 : rnd(L, LO[t], HI[t]))));
   C.roll(L, tiers, gains);
   const shown = tiers.map((t, i) => i === revive ? 0 : t);
   return { tiers, gains, shown, revive, rush, freeze, best: Math.max(...tiers), bestShown: Math.max(...shown) };
@@ -298,7 +298,7 @@ export function yokokuLevel(L, o) {
   if (b === 3) return r < .3 ? 3 : r < .45 ? 2 : 0;
   return r < .04 ? 4 : r < .12 ? 2 : 0; // 赤は外れることがある
 }
-export function applyGains(L, o) { for (let i = 0; i < L.n; i++) L.vals[i] = clamp(L.vals[i] + (o.gains[i] || 0), 0, 100); }
+export function applyGains(L, o) { for (let i = 0; i < L.n; i++) L.vals[i] = clamp(L.vals[i] + (o.gains[i] || 0), 0, C.abilityMax()); }
 
 /* ---------- 成績(アマチュア) ---------- */
 function addGames(L, st, g, sub, ref) {
@@ -519,7 +519,7 @@ function proGrow(L, age) {
   base *= base > 0 ? TAL_M[L.talent] : (2 - TAL_M[L.talent]);
   for (let i = 0; i < L.n; i++) {
     const d = base + (i === L.good ? 0.25 : i === L.bad ? -0.15 : 0) + gauss(L) * P.growNoise;
-    L.vals[i] = clamp(Math.round(L.vals[i] + d), 1, 100);
+    L.vals[i] = clamp(Math.round(L.vals[i] + d), 1, C.abilityMax());
   }
 }
 function proStats(L, share, regular, inMLB, e) {

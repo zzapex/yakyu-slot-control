@@ -19,7 +19,7 @@ const memory=new Map();globalThis.localStorage={getItem:k=>memory.get(k)||null,s
 let latestGain=null;const gains=[];let mutedClass=null;
 class AC {constructor(){this.currentTime=0;this.state='running';this.destination={};}createGain(){const g={gain:{value:0,setTargetAtTime(v){latestGain=v;}},connect(){}};gains.push(g);return g;}createDynamicsCompressor(){return {threshold:{},ratio:{},attack:{},release:{},connect(){}};}}
 globalThis.window={AudioContext:AC};globalThis.document={addEventListener(){},getElementById:()=>({classList:{toggle:(k,v)=>mutedClass=v}})};globalThis.location={hostname:'yakyu-slot.pages.dev',search:''};globalThis.fetch=async()=>({json:async()=>({})});
-const {control:C}=await import('../js/control.js');
+const {control:C}=await import('../js/control.js?v=1.3.0');
 const {Sound}=await import('../js/audio.js');
 assert.equal(Sound.muted,true);assert.equal(gains[0].gain.value,0);
 C.setVolume(.25);assert.equal(Sound.muted,false);assert.equal(latestGain,.225);assert.equal(mutedClass,false);
@@ -49,3 +49,21 @@ for(const role of ['fielder','pitcher']){
 }
 C.save({});
 console.log('PASS: zero-stat guaranteed draft, shihai/ikusei, all career stages, full life and normal-mode reset');
+for(const role of ['fielder','pitcher']){
+ C.save({uncapped:1,initial:Array(6).fill(150),gain:200,freezeP:0});
+ let life=E.newLife({role,rng:10});assert(life.vals.every(v=>v===150));
+ let roll=E.rollYear(life);assert(roll.gains.every(v=>v===200));E.applyGains(life,roll);assert(life.vals.every(v=>v===350));
+ C.save({uncapped:1,initial:Array(6).fill(99),force:'freeze'});
+ life=E.newLife({role,rng:20});roll=E.rollYear(life);assert(roll.gains.every(v=>v===15));E.applyGains(life,roll);assert(life.vals.every(v=>v===114));
+ C.save({uncapped:1,initial:Array(6).fill(100),force:'bloom',freezeP:0});
+ life=E.newLife({role,rng:30});roll=E.rollYear(life);E.applyGains(life,roll);assert(life.vals.every(v=>v>100));
+ C.save({uncapped:1,initial:Array(6).fill(150),gain:20,forcePro:'shihai'});
+ const result=E.simulate(role,40);assert(result.L.pro);assert(result.L.vals.every(v=>v>100));assert(result.L.pro.peakTotal>600);
+ assert(Object.values(result.L.pro.totals).every(Number.isFinite));
+ C.save({initial:Array(6).fill(150)});life=E.newLife({role,rng:50});assert(life.vals.every(v=>v===100));E.applyGains(life,{gains:Array(life.n).fill(200)});assert(life.vals.every(v=>v===100));
+}
+assert.equal(E.kmh(100),165);assert.equal(E.kmh(150),200);assert.equal(E.kmh(200),235);
+const {radarScale}=await import('../js/ability-display.js?v=1.3.0');
+assert.equal(radarScale(0),0);assert.equal(radarScale(85),1);assert.equal(radarScale(100),1);assert.equal(radarScale(150),1.5);assert.equal(radarScale(200),2);
+C.save({});
+console.log('PASS: uncapped initial/growth/freeze/UI/pro stats, normal cap restored, >165km/h, radar beyond outer ring');

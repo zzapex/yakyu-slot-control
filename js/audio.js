@@ -1,4 +1,4 @@
-import { control as C } from "./control.js";
+import { control as C } from "./control.js?v=1.3.0";
 // 音はすべて録音・設計された素材を鳴らす(その場で作る電子音は使わない)。
 // 効果音: Lumina SFX で書き出したもの(assets/sfx/*-01〜03)。曲と金の効果音: マイキャリの素材。
 let ctx = null, master = null, bus = null, meta = null, muted = C.option("volume", 0) <= 0;

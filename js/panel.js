@@ -1,10 +1,10 @@
-import {control as C} from './control.js';
+import {control as C} from './control.js?v=1.3.0';
 const host=document.createElement('div');document.body.append(host);
 const root=host.attachShadow({mode:'open'});
 root.innerHTML=`<style>
 :host{position:fixed;right:16px;top:16px;z-index:2147483647;font:15px/1.6 system-ui;color:#eaf0ff}*{box-sizing:border-box}button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid #526584;border-radius:8px;background:#23385c;color:white;padding:8px 12px}#open{background:#144e42}section{width:min(460px,calc(100vw - 32px));max-height:88vh;overflow:auto;background:#101d32;border:1px solid #526584;border-radius:14px;padding:20px;box-shadow:0 14px 60px #0009}h2{font-size:21px;margin:0 0 12px}h3{font-size:17px}p{color:#becce5}label{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0}input,select{width:165px;background:#081221;color:white;border:1px solid #526584;border-radius:6px;padding:6px}textarea{width:100%;height:220px;background:#081221;color:#dce9ff;border:1px solid #526584;font:14px/1.5 monospace;padding:10px}summary{cursor:pointer;padding:12px 0;color:#7fe3c3}.row{display:flex;gap:8px;flex-wrap:wrap}small{color:#becce5}#status{color:#8ff1bc;white-space:pre-wrap} [hidden]{display:none!important}
 :host{--mint:#80f7cd;--line:#ffffff14;font:14px/1.6 'Segoe UI','Yu Gothic UI',sans-serif;right:24px;top:24px}section{width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 48px);padding:26px;background:linear-gradient(155deg,#182b38ed,#0b1424fa 46%,#101b2bf5);border:1px solid #92f9d52b;border-radius:22px;box-shadow:0 24px 90px #0009,inset 0 1px #ffffff0d;backdrop-filter:blur(24px);scrollbar-width:thin;scrollbar-color:#496577 transparent}h2{font-size:24px;letter-spacing:-.04em;line-height:1.3;margin:6px 0 0;font-weight:700}h3{font-size:12px;text-transform:uppercase;letter-spacing:.15em;color:var(--mint);margin:26px 0 12px;padding-top:18px;border-top:1px solid var(--line)}p{font-size:13px;line-height:1.8;color:#91a8bb}label{font-size:14px;color:#dce5ed;padding:10px 0;margin:0;border-bottom:1px solid #ffffff06}input,select{width:155px;min-height:40px;border-radius:9px;border:1px solid #ffffff14;background:#070e19a8;color:#c4ffe9;padding:8px 12px;font-variant-numeric:tabular-nums;transition:border-color .2s,box-shadow .2s}input:focus,select:focus,textarea:focus{outline:none;border-color:#80f7cd99;box-shadow:0 0 0 3px #80f7cd12}input::placeholder{color:#52697d;font-size:12px}button{font-size:13px;font-weight:600;min-height:38px;border-radius:10px;background:#ffffff07;border:1px solid #ffffff18;transition:background .2s,transform .2s;color:#d8e6ef}button:hover{background:#ffffff14;transform:translateY(-1px)}button:focus-visible{outline:2px solid var(--mint);outline-offset:3px}#save,#apply{background:var(--mint);color:#09251d;border-color:var(--mint);box-shadow:0 4px 20px #80f7cd12}#save:hover,#apply:hover{background:#b2ffe3}#save{flex:1}#normal{color:#a4b5c7}#max{width:100%;background:linear-gradient(100deg,#80f7cd0b,#6db5ff12);color:#94ebd2;border-color:#80f7cd26}.actions{margin-top:22px;gap:9px}#close{margin-left:auto;width:38px;padding:0;color:#8ba5b9;font-size:20px;background:transparent;border-color:transparent}details{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:#060d161f}summary{font-size:13px;font-weight:600;color:#c5d6e4;padding:14px 0}details[open]{padding-bottom:14px}textarea{border-radius:10px;border-color:#ffffff18;resize:vertical;font-size:12px;line-height:1.7;color:#a1e8cb}small{font-size:12px;color:#6e889d}code{font-family:Consolas,monospace;color:#a4d7d2}#status{font-size:13px;color:var(--mint);border-radius:9px;margin-bottom:0}.eyebrow{font:600 10px/1.4 'Segoe UI',sans-serif;letter-spacing:.2em;color:#80f7cd;display:flex;align-items:center;gap:7px}.eyebrow:before{content:'';width:6px;height:6px;background:var(--mint);border-radius:50%;box-shadow:0 0 12px #80f7cd80}.heading{display:flex;align-items:center}.intro{margin:16px 0 8px}#open{padding:12px 18px;background:linear-gradient(130deg,#13372f,#122333);color:var(--mint);border:1px solid #80f7cd55;border-radius:50px;box-shadow:0 6px 30px #0005;font-size:14px;letter-spacing:.04em}#open:before{content:'\u25c7';margin-right:9px;color:#a7ffe0}@media(max-width:520px){:host{right:12px;top:12px}section{padding:20px;width:calc(100vw - 24px);max-height:calc(100dvh - 24px)}input,select{width:145px}h2{font-size:22px}}
-</style><button id="open">抽選設定</button><section hidden><div class="heading"><div><div class="eyebrow">YAKYU / CONTROL ROOM · 1.2.0</div><h2>人生を、思いどおりに。</h2></div><button id="close" aria-label="閉じる">×</button></div>
+</style><button id="open">抽選設定</button><section hidden><div class="heading"><div><div class="eyebrow">YAKYU / CONTROL ROOM · 1.3.0</div><h2>人生を、思いどおりに。</h2></div><button id="close" aria-label="閉じる">×</button></div>
 <p class="intro">野球人生スロットの抽選コントローラー。<br>空欄は通常抽選。変更した結果は改造プレイになります。</p>
 <h3>AUDIO / サウンド</h3>
 <label id="volumeRow">音量 <output id="volumeValue">0%</output><input id="volume" data-key="volume" data-pct type="range" min="0" max="100" step="1" value="0" aria-label="ゲーム音量"></label>
@@ -12,6 +12,7 @@ root.innerHTML=`<style>
 <h3>PLAYER / 素質と成長</h3>
 <label>素質<select data-key="talent"><option value="">通常</option>${[1,2,3,4,5,6].map(n=>`<option>${n}</option>`).join('')}</select></label>
 <label>成長型<select data-key="gtype"><option value="">通常</option><option value="0">早熟</option><option value="1">普通</option><option value="2">晩成</option></select></label>
+<label>能力値の上限<select data-key="uncapped"><option value="">通常（100）</option><option value="1">上限を撤廃</option></select></label>
 <h3>CAREER / 進路</h3>
 <label>プロ入り<select data-key="forcePro"><option value="">通常の判定</option><option value="shihai">支配下で確定</option><option value="ikusei">育成で確定</option></select></label>
 <h3>GROWTH RUSH / 成長期</h3>
@@ -30,21 +31,24 @@ root.innerHTML=`<style>
 <details><summary>全抽選・能力別・進路・プロ設定（JSON）</summary>
 <p>上の項目を含む全設定です。「JSONを適用」で保存します。</p><textarea id="json" spellcheck="false" aria-label="全抽選設定JSON"></textarea>
 <div class="row"><button id="apply">JSONを適用</button><button id="export">設定を書き出す</button><button id="import">設定を読み込む</button></div><input id="file" type="file" accept=".json" hidden>
-<p><code>initial</code>: 初期能力配列（0〜100）<br><code>good / bad</code>: 得意・苦手能力の番号（0始まり）<br><code>coach</code>: 監督評価補正（通常 −0.06〜0.06）<br><code>years</code>: 年ごとの能力別指定。小1が0、高3が11、以降は12から連番。<br><code>fixedRandom</code>: 全抽選に使う固定乱数（0以上1未満）<br><code>draws</code>: 抽選番号ごとの乱数指定。記録から個別に編集可能。<br><code>coef</code>: 進路・スカウト・プロ成績・引退などの計算係数。</p>
+<p><code>initial</code>: 初期能力配列（通常0〜100、上限撤廃中は100超も可）<br><code>good / bad</code>: 得意・苦手能力の番号（0始まり）<br><code>coach</code>: 監督評価補正（通常 −0.06〜0.06）<br><code>years</code>: 年ごとの能力別指定。小1が0、高3が11、以降は12から連番。<br><code>fixedRandom</code>: 全抽選に使う固定乱数（0以上1未満）<br><code>draws</code>: 抽選番号ごとの乱数指定。記録から個別に編集可能。<br><code>coef</code>: 進路・スカウト・プロ成績・引退などの計算係数。</p>
 <p>例：小1の各能力を+20<br><code>{"years":{"0":{"gains":[20,20,20,20,20,20]}}}</code></p>
 <button id="coef">全係数のひな形をJSONに追加</button><p>coef.role.fielder / pitcher の hs・col・corp にあるドラフト基準を下げるとプロ入りしやすくなります。通常に戻すと係数も初期化されます。</p>
 </details>
 <details><summary>全抽選の記録・再現</summary><p>開始時の素質から大会・進路・プロ成績まで、エンジンの乱数をすべて記録します。番号と呼び出し箇所を見て、上のdrawsで個別指定できます。設定・役割・進路選択・操作順をそろえると再現できます。</p><div class="row"><button id="log">記録を書き出す</button><button id="replay">現在の記録を再現設定にする</button></div><p id="count"></p></details>
 <p id="status" role="status"></p></section>`;
 const $=s=>root.querySelector(s), fields=[...root.querySelectorAll('[data-key]')];
-function refresh(){for(const e of fields){const v=C.config[e.dataset.key];e.value=v===undefined?(e.type==='range'?'0':''):e.hasAttribute('data-pct')?v*100:v;}$('#json').value=JSON.stringify(C.config,null,2);if($('#volumeValue'))$('#volumeValue').textContent=Math.round(C.option('volume',0)*100)+'%';}
+function refresh(){for(const e of fields){const v=C.config[e.dataset.key];e.value=v===undefined?(e.type==='range'?'0':''):e.hasAttribute('data-pct')?v*100:v;}$('#json').value=JSON.stringify(C.config,null,2);if($('#volumeValue'))$('#volumeValue').textContent=Math.round(C.option('volume',0)*100)+'%';updateGainLimit();}
+function updateGainLimit(){root.querySelector('[data-key="gain"]').max=root.querySelector('[data-key="uncapped"]').value==='1'?String(Number.MAX_SAFE_INTEGER):'100';}
 function status(s){$('#status').textContent=s;}
 function validate(c){
  if(!c||Array.isArray(c)||typeof c!=='object')throw Error('JSONの最上位はオブジェクトにしてください');
  const num=(v,lo,hi,k)=>{if(typeof v!=='number'||!Number.isFinite(v)||v<lo||v>hi)throw Error(k+': '+lo+'〜'+hi+'の数値が必要です');};
  for(const k of ['rushIn','rushKeep','freezeP','reviveP','winP','volume','lastVolume'])if(k in c)num(c[k],0,1,k);
- for(const [k,lo,hi] of [['talent',1,6],['gtype',0,2],['rushMax',1,100],['gain',0,100],['seed',0,4294967295],['good',0,5],['bad',0,5],['coach',-1,1]])if(k in c){num(c[k],lo,hi,k);if(k!=='coach'&&!Number.isInteger(c[k]))throw Error(k+'は整数で指定してください');}
- for(const a of [c.initial,...Object.values(c.years||{}).map(x=>x.gains)])if(a!==undefined){if(!Array.isArray(a))throw Error('能力は配列で指定');a.forEach(v=>num(v,0,100,'能力'));}
+ if(c.uncapped!==undefined&&![0,1].includes(c.uncapped))throw Error('uncappedは0または1で指定してください');
+ const abilityMax=c.uncapped===1?Number.MAX_SAFE_INTEGER:100;
+ for(const [k,lo,hi] of [['talent',1,6],['gtype',0,2],['rushMax',1,100],['gain',0,abilityMax],['seed',0,4294967295],['good',0,5],['bad',0,5],['coach',-1,1]])if(k in c){num(c[k],lo,hi,k);if(k!=='coach'&&!Number.isInteger(c[k]))throw Error(k+'は整数で指定してください');}
+ for(const a of [c.initial,...Object.values(c.years||{}).map(x=>x.gains)])if(a!==undefined){if(!Array.isArray(a))throw Error('能力は配列で指定');a.forEach(v=>num(v,0,abilityMax,'能力'));}
  if(c.fixedRandom!==undefined)num(c.fixedRandom,0,0.999999999999,'fixedRandom');
  for(const v of Object.values(c.draws||{}))num(v,0,0.999999999999,'draws');
  if(c.force!==undefined&&![0,1,2,3,4,5,6,'rush','bloom','freeze','revive'].includes(c.force))throw Error('forceが不正です');
@@ -70,6 +74,7 @@ const explanations={
  volume:'BGMと効果音をまとめて0〜100%で調整します。ドラッグすると即時反映・保存されます。0%はミュートです。',
  talent:'人生開始時の素質を1〜6で固定します。高いほど強い当たりが出やすくなります。次の人生から反映。',
  gtype:'早熟・普通・晩成を固定します。成長期の入りやすい年代とプロでの成長時期に影響します。次の人生から反映。',
+ uncapped:'各能力の上限100を外します。初期能力・年間成長・復活・フリーズ・プロ入り後の成長に適用。球速も165km/hを超えて表示します。100超のレーダーは通常の枠を突き抜け、保存画像にも反映します。',
  forcePro:'次の進路判定で、能力・大会成績・ベンチ入りに関係なくプロ入りします。高校・大学・社会人・独立に対応。入団後の活躍は元の能力で判定されます。すでに結果が出た人生には反映されません。',
  rushIn:'通常状態から成長期RUSHへ入る確率です。100%でもRUSH終了直後の同じ年には再突入しません。',
  rushKeep:'RUSH中に翌年も継続する確率です。100%でも最大継続年数に達すると終了します。',
@@ -78,7 +83,7 @@ const explanations={
  reviveP:'虹の当たりを一度+0に見せてから復活させる演出の確率です。虹自体の出やすさや成長量は変わりません。',
  winP:'大会の各試合の勝率を固定します。100%なら全勝、0%なら初戦敗退。ベンチ入りは別の判定です。',
  force:'毎年の当たり演出を指定します。色指定は最低1能力がその色になり、他の能力は元の抽選に制限がかかります。全能力指定はフリーズを選択。',
- gain:'毎年の全能力の成長量を固定します。能力上限100まで。年別JSONのgains指定がある能力はそちらを優先します。',
+ gain:'毎年の全能力の成長量を固定します。通常は能力上限100まで。上限撤廃中は100を超えて成長します。年別JSONのgains指定がある能力はそちらを優先します。',
  seed:'同じ乱数列を作る番号です。同じ役割・設定・進路選択・操作順で人生を再現できます。次の人生から反映。'
 };
 const tips={open:'抽選設定パネルを開きます。ゲーム進行中も設定できます。',close:'設定パネルを閉じます。適用済み設定は維持されます。',save:'入力した設定を保存し、次の抽選から適用します。素質・成長型・シードは新しい人生から反映します。',normal:'すべての抽選設定と計算係数を通常に戻します。音量も0%になります。',max:'素質6・RUSH突入と継続100%・上限100年・毎年フリーズ・全能力+20に設定します。次の人生で使ってください。',apply:'JSONの設定を保存して適用します。上の入力欄も更新されます。',export:'現在適用中の設定をJSONファイルに保存します。',import:'以前保存した設定JSON、または抽選記録JSONのconfigを読み込みます。',coef:'進路・大会・プロ成績などの計算係数をJSON編集欄に追加します。編集後にJSONを適用してください。',log:'全抽選の番号・乱数値・コード上の呼び出し元をJSONで書き出します。',replay:'現在の人生で記録した乱数を個別指定として保存します。同じ役割・進路選択で次の人生を開始してください。',mute:'音量を即座に0%にします。直前の音量は記憶します。',restoreVolume:'直前の0%以外の音量に戻します。記憶がない場合は35%です。'};
@@ -104,4 +109,5 @@ C.onVolume=()=>{$('#volume').value=C.option('volume',0)*100;$('#volumeValue').te
 $('#volume').oninput=()=>C.setVolume(Number($('#volume').value)/100);
 $('#mute').onclick=()=>C.setVolume(0);
 $('#restoreVolume').onclick=()=>C.setVolume(C.option('lastVolume',0.35));
+root.querySelector('[data-key="uncapped"]').onchange=updateGainLimit;
 refresh();C.onVolume();

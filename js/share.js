@@ -1,3 +1,4 @@
+import { radarScale } from "./ability-display.js?v=1.3.0";
 // 結果カードを1枚の画像(PNG)にする。画面のカードと同じ並びを、キャンバスに描き直す。
 // (押した瞬間に共有できるよう、結果を出した時点で先に作っておく)
 const W = 1080, CW = 335, CH = 486, K = W / CW, H = Math.round(CH * K);
@@ -69,7 +70,7 @@ export async function renderCardPNG(d) {
   const pt = (i, r) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + Math.cos(a) * r, cy + Math.sin(a) * r]; };
   const poly = r => { g.beginPath(); for (let i = 0; i < n; i++) { const [x, y] = pt(i, r); i ? g.lineTo(x, y) : g.moveTo(x, y); } g.closePath(); };
   g.lineWidth = 1; g.strokeStyle = "rgba(225,191,121,.2)"; [1, 0.75, 0.5, 0.25].forEach(f => { poly(rad * f); g.stroke(); });
-  g.beginPath(); d.abil.forEach((a, i) => { const [x, y] = pt(i, rad * (0.11 + 0.89 * Math.min(1, a.v / 85))); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath();
+  g.beginPath(); d.abil.forEach((a, i) => { const [x, y] = pt(i, rad * (0.11 + 0.89 * radarScale(a.v))); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath();
   g.fillStyle = rainbow ? lin(cx - rad, cy - rad, cx + rad, cy + rad, RAINBOW.map((c, i) => [i / 6, c])) : c2; g.globalAlpha = rainbow ? 0.75 : 0.38; g.fill(); g.globalAlpha = 1; g.strokeStyle = rainbow ? "#fff" : c1; g.lineWidth = 2; g.stroke();
   const lx = X + 120, cols = n === 5 ? 1 : 2, rows = Math.ceil(n / cols), colW = (R - lx - (cols - 1) * 12) / cols, rowH = (rad * 2 + 8) / rows;
   d.abil.forEach((a, i) => {

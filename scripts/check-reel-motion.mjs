@@ -14,7 +14,7 @@ for(const count of [5,6]){
   return Object.assign(reel,{win,querySelector:()=>win});
  });
  const L={vals:Array(count).fill(0)};
- const context={document:{createElement:()=>({innerHTML:'',style:{}})},L,reelEl:i=>reels[i],randCell:()=>'<random>',cellHTML:(tier,gain)=>`<result tier="${tier}" gain="${gain}">`,paintPlate:()=>false,retrigger:(el,name)=>{el.classList.remove(name);el.classList.add(name);},at:()=>({x:0,y:0}),fx:{burst(){},ring(){}},RAINBOW:[],cab:{},Sound:{stop(){}}};
+ const context={C:{abilityMax:()=>100},document:{createElement:()=>({innerHTML:'',style:{}})},L,reelEl:i=>reels[i],randCell:()=>'<random>',cellHTML:(tier,gain)=>`<result tier="${tier}" gain="${gain}">`,paintPlate:()=>false,retrigger:(el,name)=>{el.classList.remove(name);el.classList.add(name);},at:()=>({x:0,y:0}),fx:{burst(){},ring(){}},RAINBOW:[],cab:{},Sound:{stop(){}}};
  runInNewContext(functions+'\nthis.start=startSpin;this.stop=stopReel;',context);
  for(let cycle=0;cycle<3;cycle++){
   reels.forEach((reel,i)=>{
@@ -35,5 +35,7 @@ for(const count of [5,6]){
   });
  }
  assert(L.vals.every(v=>v===51));
+ context.C.abilityMax=()=>Number.MAX_SAFE_INTEGER;L.vals[0]=99;context.stop(0,6,30,true);
+ assert.equal(L.vals[0],129,'UI landing must preserve gains beyond 100');
 }
 console.log('PASS: freeze landing and next spin recover across repeated cycles for pitcher/fielder');

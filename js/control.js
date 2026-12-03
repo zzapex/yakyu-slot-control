@@ -8,6 +8,7 @@ export const control = {
   setVolume(v) { v=Math.max(0,Math.min(1,Number(v)||0)); this.config.volume=v; if(v>0)this.config.lastVolume=v; localStorage.setItem(KEY,JSON.stringify(this.config)); this.volumeChanged?.(v); this.onVolume?.(); },
   begin() { this.log = []; this.index = 0; },
   option(k, fallback) { const v = this.config[k]; return v === undefined || v === null || v === '' ? fallback : v; },
+  abilityMax() { return this.option('uncapped',0) === 1 ? Number.MAX_SAFE_INTEGER : 100; },
   draw(r) {
     const i = this.index++, original = r();
     const raw = this.config.draws?.[i] ?? this.config.fixedRandom;
@@ -23,14 +24,14 @@ export const control = {
     if (valid(c.good)) L.good = Math.min(L.n-1, Math.max(0,c.good));
     if (valid(c.bad)) L.bad = Math.min(L.n-1, Math.max(0,c.bad));
     if (valid(c.coach)) L.coach = c.coach;
-    if (Array.isArray(c.initial)) L.vals = L.vals.map((v,i)=>valid(c.initial[i])?Math.max(0,Math.min(100,c.initial[i])):v);
+    if (Array.isArray(c.initial)) L.vals = L.vals.map((v,i)=>valid(c.initial[i])?Math.max(0,Math.min(this.abilityMax(),c.initial[i])):v);
   },
   roll(L, tiers, gains) {
     const rule = this.config.years?.[L.year] || {};
     for(let i=0;i<L.n;i++) {
       if(valid(rule.tiers?.[i])) tiers[i]=Math.max(0,Math.min(6,Math.round(rule.tiers[i])));
       const v = rule.gains?.[i] ?? this.config.gain;
-      if(valid(v)) gains[i]=Math.max(0,Math.min(100-L.vals[i],Math.round(v)));
+      if(valid(v)) gains[i]=Math.max(0,Math.min(this.abilityMax()-L.vals[i],Math.round(v)));
     }
   },
   coefficients(coef) { this.coef=coef; this.base=structuredClone(coef); this.applyCoef(); },

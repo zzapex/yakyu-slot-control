@@ -1,9 +1,10 @@
-import "./panel.js?v=1.2.0";
-import { control as C } from "./control.js";
-import { Sound } from "./audio.js";
+import "./panel.js?v=1.3.0";
+import { control as C } from "./control.js?v=1.3.0";
+import { Sound } from "./audio.js?v=1.3.0";
 import { createFx, RAINBOW, GOLDS } from "./fx.js";
-import * as E from "./engine.js?v=1.2.0";
-import { renderCardPNG } from "./share.js";
+import * as E from "./engine.js?v=1.3.0";
+import { renderCardPNG } from "./share.js?v=1.3.0";
+import { radarScale } from "./ability-display.js?v=1.3.0";
 import { storeLink, WAITLIST_URL, WAITLIST_INTL, IS_LOCAL, QUOTE_URL } from "./config.js";
 import { LANG, IS_JA, PACK, t as msg, tr, trShort, visualLen, setLang, LANGS, LANG_NAMES, HTML_LANG } from "./i18n.js";
 
@@ -86,7 +87,7 @@ function paintPlate(i, animate) {
   val.innerHTML = L.abil[i][0] === "velocity" ? `${E.kmh(v)}<small>km</small>` : String(v);
   const changed = g.textContent && g.textContent !== letter;
   g.textContent = letter; g.style.color = col; g.style.textShadow = `0 0 14px ${col}88`;
-  const bar = el.querySelector(".gauge i"); bar.style.width = v + "%"; bar.style.background = col;
+  const bar = el.querySelector(".gauge i"); bar.style.width = Math.min(100, Math.max(0, v)) + "%"; bar.style.background = col;
   if (animate) { retrigger(val, "bump"); if (changed) { retrigger(g, "pop"); return true; } }
   return false;
 }
@@ -175,7 +176,7 @@ function stopReel(i, tier, gain, quiet) {
   win.classList.remove("spinning", "slow", "reach");
   setReelStrip(win, randCell() + cellHTML(tier, gain, true) + randCell());
   win.dataset.t = tier; retrigger(win, "land");
-  L.vals[i] = Math.min(100, L.vals[i] + gain);
+  L.vals[i] = Math.min(C.abilityMax(), L.vals[i] + gain);
   const up = paintPlate(i, gain > 0);
   if (!quiet) Sound.stop(tier, i);
   if (up) setTimeout(() => Sound.gradeUp(i), 120);
@@ -199,7 +200,7 @@ async function reviveSeq(i, tier, gain) {
   Sound.boom(tier); shake("xl"); edge(tier); glow("fx-rainbow", 4200);
   setReelStrip(win, randCell() + cellHTML(tier, gain, true) + randCell());
   win.dataset.t = tier; retrigger(win, "land");
-  L.vals[i] = Math.min(100, L.vals[i] + gain); const up = paintPlate(i, true); if (up) setTimeout(() => Sound.gradeUp(i), 300);
+  L.vals[i] = Math.min(C.abilityMax(), L.vals[i] + gain); const up = paintPlate(i, true); if (up) setTimeout(() => Sound.gradeUp(i), 300);
   const c = at(win), cols = RAINBOW;
   fx.burst(c.x, c.y, { n: 240, colors: cols, speed: 1150, life: 1.5, size: 4.4, gravity: 520 });
   fx.burst(c.x, c.y, { n: 60, colors: ["#fff", "#fff7c9"], speed: 1500, life: .7, size: 3, gravity: 0 });
@@ -442,7 +443,7 @@ async function proScene() {
 function drawRadar() {
   const n = L.n, pt = (i, r) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [100 + Math.cos(a) * r, 100 + Math.sin(a) * r]; };
   const poly = r => Array.from({ length: n }, (_, i) => pt(i, r).map(x => x.toFixed(1)).join(",")).join(" ");
-  const shape = L.vals.map((v, i) => pt(i, 10 + 82 * clamp(v / 85, 0, 1)).map(x => x.toFixed(1)).join(",")).join(" ");
+  const shape = L.vals.map((v, i) => pt(i, 10 + 82 * radarScale(v)).map(x => x.toFixed(1)).join(",")).join(" ");
   $("radar").innerHTML = `<defs><linearGradient id="rbw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3d6e"/><stop offset=".25" stop-color="#ffe14a"/><stop offset=".5" stop-color="#3dff9a"/><stop offset=".75" stop-color="#3dc8ff"/><stop offset="1" stop-color="#9a6bff"/></linearGradient></defs>`
     + [92, 69, 46, 23].map(r => `<polygon class="web" points="${poly(r)}"/>`).join("")
     + Array.from({ length: n }, (_, i) => { const [x, y] = pt(i, 92); return `<line class="spoke" x1="100" y1="100" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`; }).join("")
