@@ -1,4 +1,4 @@
-import { control as C } from "./control.js?v=1.4.0";
+import { control as C } from "./control.js?v=1.5.0";
 // 野球人生スロット: 画面を持たない計算部分(2026-11-28)
 // 乱数はすべて L.rng() を使う。DOM は使わない(Node でも動く)。
 // 小1〜高3は app.js の計算をそのまま移したもの。係数の調整結果は tables.js(calibrate.mjs が書き出す)。

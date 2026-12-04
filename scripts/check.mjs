@@ -4,6 +4,7 @@ import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import path from 'node:path';
 import './check-reel-motion.mjs';
+import './check-autoplay.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 function checkSyntax(dir){for(const entry of readdirSync(dir,{withFileTypes:true})){const name=path.join(dir,entry.name);if(entry.isDirectory())checkSyntax(name);else if(name.endsWith('.js')){const check=spawnSync(process.execPath,['--check',name],{encoding:'utf8'});assert.equal(check.status,0,check.stderr);}}}
 checkSyntax(path.join(root,'js'));
@@ -19,7 +20,7 @@ const memory=new Map();globalThis.localStorage={getItem:k=>memory.get(k)||null,s
 let latestGain=null;const gains=[];let mutedClass=null;
 class AC {constructor(){this.currentTime=0;this.state='running';this.destination={};}createGain(){const g={gain:{value:0,setTargetAtTime(v){latestGain=v;}},connect(){}};gains.push(g);return g;}createDynamicsCompressor(){return {threshold:{},ratio:{},attack:{},release:{},connect(){}};}}
 globalThis.window={AudioContext:AC};globalThis.document={addEventListener(){},getElementById:()=>({classList:{toggle:(k,v)=>mutedClass=v}})};globalThis.location={hostname:'yakyu-slot.pages.dev',search:''};globalThis.fetch=async()=>({json:async()=>({})});
-const {control:C}=await import('../js/control.js?v=1.4.0');
+const {control:C}=await import('../js/control.js?v=1.5.0');
 const {Sound}=await import('../js/audio.js');
 assert.equal(Sound.muted,true);assert.equal(gains[0].gain.value,0);
 C.setVolume(.25);assert.equal(Sound.muted,false);assert.equal(latestGain,.225);assert.equal(mutedClass,false);
@@ -63,7 +64,7 @@ for(const role of ['fielder','pitcher']){
  C.save({initial:Array(6).fill(150)});life=E.newLife({role,rng:50});assert(life.vals.every(v=>v===100));E.applyGains(life,{gains:Array(life.n).fill(200)});assert(life.vals.every(v=>v===100));
 }
 assert.equal(E.kmh(100),165);assert.equal(E.kmh(150),200);assert.equal(E.kmh(200),235);
-const {radarScale}=await import('../js/ability-display.js?v=1.4.0');
+const {radarScale}=await import('../js/ability-display.js?v=1.5.0');
 assert.equal(radarScale(0),0);assert.equal(radarScale(85),1);assert.equal(radarScale(100),1);assert.equal(radarScale(150),1.5);assert.equal(radarScale(200),2);
 C.save({});
 console.log('PASS: uncapped initial/growth/freeze/UI/pro stats, normal cap restored, >165km/h, radar beyond outer ring');

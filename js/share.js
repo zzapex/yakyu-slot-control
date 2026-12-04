@@ -1,4 +1,4 @@
-import { radarScale } from "./ability-display.js?v=1.4.0";
+import { radarScale } from "./ability-display.js?v=1.5.0";
 // 結果カードを1枚の画像(PNG)にする。画面のカードと同じ並びを、キャンバスに描き直す。
 // (押した瞬間に共有できるよう、結果を出した時点で先に作っておく)
 const W = 1080, CW = 335, CH = 486, K = W / CW, H = Math.round(CH * K);

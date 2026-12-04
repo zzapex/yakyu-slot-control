@@ -1,10 +1,11 @@
-import "./panel.js?v=1.4.0";
-import { control as C } from "./control.js?v=1.4.0";
-import { Sound } from "./audio.js?v=1.4.0";
+import "./panel.js?v=1.5.0";
+import { control as C } from "./control.js?v=1.5.0";
+import { Sound } from "./audio.js?v=1.5.0";
 import { createFx, RAINBOW, GOLDS } from "./fx.js";
-import * as E from "./engine.js?v=1.4.0";
-import { renderCardPNG } from "./share.js?v=1.4.0";
-import { radarScale } from "./ability-display.js?v=1.4.0";
+import * as E from "./engine.js?v=1.5.0";
+import { renderCardPNG } from "./share.js?v=1.5.0";
+import { radarScale } from "./ability-display.js?v=1.5.0";
+import { createAutoplay, shouldStopAutoplay } from "./autoplay.js?v=1.5.0";
 import { storeLink, WAITLIST_URL, WAITLIST_INTL, IS_LOCAL, QUOTE_URL } from "./config.js";
 import { LANG, IS_JA, PACK, t as msg, tr, trShort, visualLen, setLang, LANGS, LANG_NAMES, HTML_LANG } from "./i18n.js";
 
@@ -715,3 +716,27 @@ if (DEMO) {
     if (go === "fork-jh" || go === "fork-hs") showFork(go.slice(5));
   });
 }
+
+// Autoplay uses the same buttons as manual play and stops at the result card.
+const autoController = createAutoplay({
+  readState() {
+    const screen = SCREENS.find(onScreen);
+    const button = {scrTitle:$("ttStart"),scrSlot:spinBtn,scrCup:$("cupBtn"),scrPath:$("pathBtn"),scrPro:$("proBtn"),scrFork:$("forkBtn")}[screen];
+    const ready = !!button && !button.hidden && !button.disabled && (screen !== "scrSlot" || (!U.busy && !!L && E.yearsInStage(L)>0));
+    return {screen,ready,paused:document.hidden || !!C.panelOpen,forkReady:!!forkResolve,selected:!!forkSel};
+  },
+  perform(action) {
+    poke();
+    if(action === "finish") { C.setAutoplay(false); return; }
+    if(action === "chooseFork") { selectFork(document.querySelector('.fcard[data-pick="elite"]')); return; }
+    const buttons = {start:$("ttStart"),spin:spinBtn,cupNext:$("cupBtn"),pathNext:$("pathBtn"),proNext:$("proBtn"),confirmFork:$("forkBtn")};
+    buttons[action]?.click();
+  },
+  onError(error) { C.setAutoplay(false); console.error("Autoplay stopped",error); toast("オートを停止しました"); }
+});
+C.autoChanged = () => C.option("autoplay",0) === 1 ? autoController.start() : autoController.stop();
+// Trusted input stops auto; programmatic clicks used by auto must not stop themselves.
+const stopAutoOnInput = event => { if (shouldStopAutoplay(event,C.option("autoplay",0)===1)) C.setAutoplay(false); };
+document.addEventListener("pointerdown",stopAutoOnInput,{capture:true,passive:true});
+document.addEventListener("click",stopAutoOnInput,{capture:true});
+C.autoChanged();

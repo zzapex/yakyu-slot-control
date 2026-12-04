@@ -1,10 +1,12 @@
 const KEY = 'yakyu-control-v1';
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
+saved.autoplay = 0; // Reloading the page must not start a new life unattended.
 const valid = x => typeof x === 'number' && Number.isFinite(x);
 export const control = {
   config: saved, log: [], index: 0, life: null, coef: null, base: null,
-  save(c) { this.config = c; this.applyCoef(); localStorage.setItem(KEY, JSON.stringify(c)); this.volumeChanged?.(this.option('volume',0)); this.onVolume?.(); },
+  save(c) { this.config = c; this.applyCoef(); localStorage.setItem(KEY, JSON.stringify(c)); this.volumeChanged?.(this.option('volume',0)); this.onVolume?.(); this.onAutoplay?.(); this.autoChanged?.(); },
+  setAutoplay(enabled) { this.config.autoplay=enabled?1:0;localStorage.setItem(KEY,JSON.stringify(this.config));this.onAutoplay?.();this.autoChanged?.(); },
   setVolume(v) { v=Math.max(0,Math.min(1,Number(v)||0)); this.config.volume=v; if(v>0)this.config.lastVolume=v; localStorage.setItem(KEY,JSON.stringify(this.config)); this.volumeChanged?.(v); this.onVolume?.(); },
   begin() { this.log = []; this.index = 0; },
   option(k, fallback) { const v = this.config[k]; return v === undefined || v === null || v === '' ? fallback : v; },
